@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Titus WebTech UG</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: #f1f1f1;
+      color: #333;
+    }
+
+    header {
+      background-color: #0b3d91;
+      color: #ffffff;
+      padding: 20px 0;
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      animation: fadeInDown 1.5s ease;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background-color: #003366;
+      padding: 12px 0;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: bold;
+      font-size: 18px;
+      position: relative;
+      transition: color 0.3s, transform 0.3s;
+    }
+
+    nav a:hover {
+      color: #00bcd4;
+      transform: scale(1.1);
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 0%;
+      height: 2px;
+      background: #00bcd4;
+      transition: width 0.4s;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    section {
+      padding: 50px 10%;
+      text-align: center;
+      display: none;
+      animation: fadeIn 1s ease;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    .hero {
+      background-color: #ffffff;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      animation: fadeInUp 1.2s ease;
+    }
+
+    .hero h2 {
+      font-size: 36px;
+      margin-bottom: 10px;
+      color: #0b3d91;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 25px;
+      color: #555;
+    }
+
+    .cta-btn {
+      background-color: #00bcd4;
+      color: #ffffff;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.3s;
+    }
+
+    .cta-btn:hover {
+      background-color: #0097a7;
+      transform: scale(1.1);
+    }
+
+    /* Message Center */
+    .message-box {
+      background-color: #ffffff;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 20px;
+      max-width: 600px;
+      margin: auto;
+      text-align: left;
+    }
+
+    .messages {
+      background-color: #f5f5f5;
+      border-radius: 10px;
+      padding: 15px;
+      height: 250px;
+      overflow-y: auto;
+      margin-bottom: 15px;
+    }
+
+    .message {
+      background-color: #d9e8ff;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .message.user {
+      background-color: #c2f2ff;
+      text-align: right;
+    }
+
+    .msg-input {
+      display: flex;
+      gap: 10px;
+    }
+
+    .msg-input input {
+      flex: 1;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    .msg-input button {
+      background-color: #0b3d91;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      cursor: pointer;
+    }
+
+    .msg-input button:hover {
+      background-color: #00bcd4;
+    }
+
+    /* Admin Dashboard */
+    .dashboard {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      width: 200px;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .stat-card:hover {
+      transform: scale(1.05);
+    }
+
+    .stat-card h3 {
+      color: #0b3d91;
+    }
+
+    .recent {
+      background: #ffffff;
+      border-radius: 15px;
+      padding: 25px;
+      max-width: 700px;
+      width: 100%;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      text-align: left;
+    }
+
+    .recent h4 {
+      margin-bottom: 10px;
+      color: #0b3d91;
+    }
+
+    .recent ul {
+      list-style-type: none;
+    }
+
+    .recent li {
+      padding: 8px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    /* Login Form */
+    .login-form {
+      background: white;
+      max-width: 400px;
+      margin: auto;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .login-form input {
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    .login-form button {
+      background-color: #0b3d91;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .login-form button:hover {
+      background-color: #00bcd4;
+    }
+
+    footer {
+      text-align: center;
+      background: #003366;
+      color: #ffffff;
+      padding: 15px 0;
+      margin-top: 40px;
+      font-size: 14px;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes fadeInDown {
+      from {opacity: 0; transform: translateY(-30px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>Titus WebTech UG</header>
+
+  <nav>
+    <a href="#" onclick="showTab('home')">Home</a>
+    <a href="#" onclick="showTab('about')">About</a>
+    <a href="#" onclick="showTab('inquiry')">Inquiry & Orders</a>
+    <a href="#" onclick="showTab('message')">Message Center</a>
+    <a href="#" onclick="showTab('admin-login')">Admin</a>
+    <a href="#" onclick="showTab('contact')">Contact</a>
+  </nav>
+
+  <!-- HOME -->
+  <section id="home" class="active">
+    <div class="hero">
+      <h2>Welcome to Titus WebTech UG</h2>
+      <p>We design intelligent digital systems that empower your business online. From sleek websites to custom software solutions — we turn ideas into innovation.</p>
+      <button class="cta-btn" onclick="showTab('inquiry')">Get Started</button>
+    </div>
+  </section>
+
+  <!-- MESSAGE CENTER -->
+  <section id="message">
+    <h2>Message Center</h2>
+    <p>Chat with us or leave a quick message below:</p>
+    <div class="message-box">
+      <div class="messages" id="messages">
+        <div class="message">👋 Hello! How can we help you today?</div>
+      </div>
+      <div class="msg-input">
+        <input type="text" id="userMessage" placeholder="Type your message...">
+        <button onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMIN LOGIN -->
+  <section id="admin-login">
+    <h2>Administrator Login</h2>
+    <div class="login-form">
+      <input type="text" id="adminUser" placeholder="Admin Username" required>
+      <input type="password" id="adminPass" placeholder="Password" required>
+      <button onclick="adminLogin()">Login</button>
+      <p id="loginMessage" style="color:red; margin-top:10px;"></p>
+    </div>
+  </section>
+
+  <!-- ADMIN DASHBOARD -->
+  <section id="dashboard">
+    <h2>Administrator Dashboard</h2>
+    <div class="dashboard">
+      <div class="stats">
+        <div class="stat-card">
+          <h3>📩 Inquiries</h3>
+          <p id="statInquiries">32</p>
+        </div>
+        <div class="stat-card">
+          <h3>💬 Messages</h3>
+          <p id="statMessages">18</p>
+        </div>
+        <div class="stat-card">
+          <h3>👥 Clients</h3>
+          <p id="statClients">12</p>
+        </div>
+      </div>
+      <div class="recent">
+        <h4>Recent Inquiries</h4>
+        <ul>
+          <li>🌐 John - Website Redesign Request</li>
+          <li>💻 Sarah - Software Upgrade Inquiry</li>
+          <li>📱 Daniel - Consultation on App Development</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p><strong>Phone:</strong> 0746927601</p>
+    <p><strong>Email:</strong> <a href="mailto:titusshelz@gmail.com">titusshelz@gmail.com</a></p>
+    <p><strong>Location:</strong> Kampala, Uganda</p>
+  </section>
+
+  <footer>&copy; 2025 Titus WebTech UG. All Rights Reserved.</footer>
+
+  <script>
+    function showTab(tabId) {
+      document.querySelectorAll("section").forEach(section => section.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function sendMessage() {
+      const input = document.getElementById("userMessage");
+      const messages = document.getElementById("messages");
+      const msgText = input.value.trim();
+
+      if (msgText !== "") {
+        const msg = document.createElement("div");
+        msg.classList.add("message", "user");
+        msg.textContent = msgText;
+        messages.appendChild(msg);
+        input.value = "";
+        setTimeout(() => {
+          const reply = document.createElement("div");
+          reply.classList.add("message");
+          reply.textContent = "💬 Thanks! We'll respond shortly.";
+          messages.appendChild(reply);
+          messages.scrollTop = messages.scrollHeight;
+        }, 1000);
+      }
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    // Admin login simulation
+    function adminLogin() {
+      const user = document.getElementById("adminUser").value;
+      const pass = document.getElementById("adminPass").value;
+      const msg = document.getElementById("loginMessage");
+
+      if (user === "admin" && pass === "12345") {
+        msg.style.color = "green";
+        msg.textContent = "Login successful! Redirecting...";
+        setTimeout(() => {
+          showTab("dashboard");
+        }, 1000);
+      } else {
+        msg.textContent = "Incorrect credentials. Try again.";
+      }
+    }
+  </script>
+</body>
+</html>
